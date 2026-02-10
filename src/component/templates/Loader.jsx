@@ -3,7 +3,7 @@
 const Loader = ({ loading }) => {
   return (
     loading && (
-      <div className="flex justify-center items-center flex-col h-screen w-screen">
+      <div className="flex justify-center items-center flex-col min-h-screen w-screen">
         <div className="loader-container flex justify-center items-center relative">
           <div className="loader-border"></div>
           <div className="loader-content flex flex-col items-center justify-center">

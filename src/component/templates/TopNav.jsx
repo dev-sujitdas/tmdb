@@ -65,6 +65,7 @@ const TopNav = () => {
             {searchResults.map((R, i) => (
               <Link
                 key={i}
+                to={`/${R.media_type}/details/${R.id}`}
                 className="w-full flex items-end gap-5 p-2 border-t border-b border-zinc-700"
               >
                 <img

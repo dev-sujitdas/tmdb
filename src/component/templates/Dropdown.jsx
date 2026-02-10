@@ -2,7 +2,7 @@ import React from 'react';
 
 const Dropdown = ({ options = [], change, filter }) => {
   return (        
-        <div className="w-32 bg-zinc-700 text-end p-1 rounded-xl">
+        <div className="min-w-32 bg-zinc-700 text-end p-1 rounded-xl">
           <select
             defaultValue=""
             name="dropdown"

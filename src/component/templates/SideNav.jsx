@@ -8,7 +8,7 @@ const navitems = [
         items: [
             { name: "Trending", link: "/trendings", icon: "ri-fire-fill" },
             { name: "Popular", link: "/popular", icon: "ri-star-fill" },
-            { name: "Movies", link: "/movies", icon: "ri-movie-2-fill" },
+            { name: "Movies", link: "/movie", icon: "ri-movie-2-fill" },
             { name: "Tv Shows", link: "/tv", icon: "ri-tv-fill" },
             // { name: "People", link: "", icon: "ri-team-fill" },
         ]

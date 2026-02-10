@@ -9,9 +9,11 @@ import Movies from './component/Movies';
 import MovieDetails from './component/MovieDetails';
 import Tv from './component/Tv';
 import TvDetails from './component/TvDetails';
+import TrendingDetails from './component/TrendingDetails';
+import Trailer from "./component/templates/Trailer";
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadApp = async () => {
@@ -28,11 +30,16 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/trendings" element={<Trendings />} />
+            <Route path="/trendings/details/:id" element={<TrendingDetails />} />
             <Route path="/popular" element={<Popular />} />
-            <Route path='/movies' element={<Movies />} />
-            <Route path='/movies/details/:id' element={<MovieDetails />} />
+            <Route path='/movie' element={<Movies />} />
+            <Route path='/movie/details/:id' element={<MovieDetails />} >
+              <Route path='/movie/details/:id/trailer' element={<Trailer />} />
+            </Route>
             <Route path="/tv" element={<Tv />} />
-            <Route path='/tv/details/:id' element={<TvDetails />} />
+            <Route path='/tv/details/:id' element={<TvDetails />} >
+              <Route path='/tv/details/:id/trailer' element={<Trailer />} />
+            </Route>
           </Routes>
         </Suspense>
       )}

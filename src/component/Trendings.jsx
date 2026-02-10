@@ -58,7 +58,7 @@ const Trendings = () => {
           onClick={() => navigate(-1)}
           className="text-blue-400 font-semibold text-lg flex gap-1 cursor-pointer"
         >
-          Home /<span className="text-zinc-500 cursor-auto">{id || 'Trendings'}</span>
+          ← Back /<span className="text-zinc-500 cursor-auto">{id || 'Trendings'}</span>
         </h2>
 
         <div className="w-fit">

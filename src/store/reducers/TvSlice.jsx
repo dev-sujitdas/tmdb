@@ -8,7 +8,7 @@ export const tvSlice = createSlice({
     name: 'tv',
     initialState,
     reducers: {
-        loadtv: (state, action)=>{
+        loadTv: (state, action)=>{
             state.info = action.payload;
         },
         removeDetails: (state)=>{
@@ -17,6 +17,6 @@ export const tvSlice = createSlice({
     }
 });
 
-export const {loadtv, removeDetails} = tvSlice.actions;
+export const {loadTv, removeDetails} = tvSlice.actions;
 
 export default tvSlice.reducer

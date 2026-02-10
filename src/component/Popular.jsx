@@ -10,7 +10,7 @@ import Loader from './templates/Loader';
 const Popular = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [popular, setPopular] = useState([]);
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState('movie');
   const [duration, setDuration] = useState('day');
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -20,11 +20,11 @@ const Popular = () => {
   const GetPopular = async () => {
     try {
       setIsLoading(true);
-      const { data } = await axios.get(`movie/popular?page=${page}`);
+      const { data } = await axios.get(`${category}/popular?page=${page}`);
 
       if (data.results.length > 0) {
         setPopular((prev) => [...prev, ...data.results]);
-        setPage((prev) => prev + 1); // ✅ use callback to avoid stale state
+        setPage((prev) => prev + 1); 
         console.log(data)
       } else {
         setHasMore(false);
@@ -44,11 +44,11 @@ const Popular = () => {
 
   useEffect(() => {
     refreshHandler();
-  }, [category, duration]); // ✅ re-fetch if category or duration changes
+  }, [category, duration]); 
 
   useEffect(() => {
     GetPopular();
-  }, [page === 1]); // ✅ triggers initial load after refresh
+  }, [page === 1]); 
 
   return (
     <div className="w-full px-10 bg-[#101828]">
@@ -57,7 +57,7 @@ const Popular = () => {
           onClick={() => navigate(-1)}
           className="text-blue-400 font-semibold text-lg flex gap-1 cursor-pointer"
         >
-          Home /<span className="text-zinc-500 cursor-auto">{id || 'Popular'}</span>
+          ← Back /<span className="text-zinc-500 cursor-auto">{id || 'Popular'}</span>
         </h2>
 
         <div className="w-fit">
@@ -65,12 +65,12 @@ const Popular = () => {
         </div>
 
         <div className="flex gap-5">
-          {/* <Dropdown
-            options={['all', 'movie', 'tv']}
+          <Dropdown
+            options={['movie', 'tv']}
             filter="Category"
             change={(e) => setCategory(e.target.value)}
           />
-          <Dropdown
+          {/* <Dropdown
             options={['day', 'week']}
             filter="Duration"
             change={(e) => setDuration(e.target.value)}

@@ -11,8 +11,8 @@ const Home = () => {
   const [wallpaper, setWallpaper] = useState(null);
   const [trending, setTrending] = useState([]);
   const [category, setCategory] = useState('all');
-  const [upcoming, setUpcoming] = useState([]);
-  const [popular, setPopular] = useState([]);
+  // const [upcoming, setUpcoming] = useState([]);
+  // const [popular, setPopular] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   // 🎬 Wallpaper fetch
@@ -49,32 +49,32 @@ const Home = () => {
   }, [category]);
 
   // ⏳ Upcoming movies
-  useEffect(() => {
-    const GetUpcoming = async () => {
-      try {
-        const { data } = await axios.get(`movie/upcoming?language=en-US&page=1`);
-        setUpcoming(data.results);
-      } catch (error) {
-        console.error('Error fetching upcoming movies:', error);
-      }
-    };
+  // useEffect(() => {
+  //   const GetUpcoming = async () => {
+  //     try {
+  //       const { data } = await axios.get(`movie/upcoming?language=en-US&page=1`);
+  //       setUpcoming(data.results);
+  //     } catch (error) {
+  //       console.error('Error fetching upcoming movies:', error);
+  //     }
+  //   };
 
-    GetUpcoming();
-  }, []); // ✅ runs only once
+  //   GetUpcoming();
+  // }, []); // ✅ runs only once
 
   // 🌟 Popular movies
-  useEffect(() => {
-    const GetPopular = async () => {
-      try {
-        const { data } = await axios.get(`movie/popular`);
-        setPopular(data.results);
-      } catch (error) {
-        console.error('Error fetching popular movies:', error);
-      }
-    };
+  // useEffect(() => {
+  //   const GetPopular = async () => {
+  //     try {
+  //       const { data } = await axios.get(`movie/popular`);
+  //       setPopular(data.results);
+  //     } catch (error) {
+  //       console.error('Error fetching popular movies:', error);
+  //     }
+  //   };
 
-    GetPopular();
-  }, []); // ✅ runs only once
+  //   GetPopular();
+  // }, []); // ✅ runs only once
 
   return (
     <div className="flex w-full h-full">
@@ -98,10 +98,10 @@ const Home = () => {
         )}
 
         {/* Upcoming */}
-        {upcoming.length > 0 && <HorizontalCard result={upcoming} title="Upcoming Movies" />}
+        {/* {upcoming.length > 0 && <HorizontalCard result={upcoming} title="Upcoming Movies" />} */}
 
         {/* Popular */}
-        {popular.length > 0 && <HorizontalCard result={popular} title="Popular Movies" />}
+        {/* {popular.length > 0 && <HorizontalCard result={popular} title="Popular Movies" />} */}
       </div>
     </div>
   );
